@@ -284,6 +284,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .field.has-error .input { border-color: var(--danger); background: #FFF6F6; }
 .field-error { display: none; margin: 6px 0 0; font-size: .8rem; font-weight: 550; color: var(--danger); }
 .field.has-error .field-error { display: block; }
+.field-hint { margin: -4px 0 16px; font-size: .8rem; line-height: 1.5; color: var(--text-3); }
+[hidden] { display: none !important; }
 
 .quote-card .btn-primary { margin-top: 4px; }
 .quote-note { margin: 12px 0 0; font-size: .78rem; line-height: 1.55; color: var(--text-3); }

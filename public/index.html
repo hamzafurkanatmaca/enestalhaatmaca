@@ -26,7 +26,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/styles.css?v=2">
 
   <script type="application/ld+json">
   {
@@ -191,8 +191,25 @@
             </div>
 
             <div class="field">
-              <label class="field-label" for="f-detay" data-detail-label>Araç plakası <span class="optional">(isteğe bağlı)</span></label>
-              <input class="input" id="f-detay" name="detay" type="text" placeholder="34 ABC 123" data-detail-input>
+              <label class="field-label" for="f-detay" data-detail-label>Araç plakası</label>
+              <input class="input" id="f-detay" name="detay" type="text" placeholder="34 ABC 123" autocomplete="off" autocapitalize="characters" required data-detail-input>
+              <p class="field-error" data-error-for="detay" data-detail-error>Geçerli bir plaka yazın (örn. 34 ABC 123).</p>
+            </div>
+
+            <div data-vehicle-fields>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field-label" for="f-tc">T.C. kimlik no</label>
+                  <input class="input" id="f-tc" name="tc" type="text" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="11 haneli numara" required>
+                  <p class="field-error" data-error-for="tc">Geçerli bir T.C. kimlik no yazın.</p>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="f-ruhsat">Ruhsat seri no</label>
+                  <input class="input" id="f-ruhsat" name="ruhsat" type="text" autocomplete="off" autocapitalize="characters" placeholder="Örn. AB 123456" required>
+                  <p class="field-error" data-error-for="ruhsat">Örn. AB 123456 şeklinde yazın.</p>
+                </div>
+              </div>
+              <p class="field-hint">Plaka, T.C. kimlik ve ruhsat seri numarasıyla fiyatı hemen çıkarabilirim.</p>
             </div>
 
             <button class="btn btn-primary btn-block btn-lg" type="submit">
@@ -656,6 +673,6 @@
     <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
   </a>
 
-  <script src="/assets/main.js" defer></script>
+  <script src="/assets/main.js?v=2" defer></script>
 </body>
 </html>
