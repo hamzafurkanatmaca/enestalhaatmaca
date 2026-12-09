@@ -499,6 +499,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .contact-icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; margin-bottom: 22px; color: #fff; background: linear-gradient(140deg, var(--ink-700), var(--ink-900)); }
 .contact-icon .icon { width: 26px; height: 26px; }
 .contact-card--wa .contact-icon { background: var(--wa); }
+.contact-card--ig .contact-icon { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FD5949 45%, #D6249F 60%, #285AEB 90%); }
 .contact-label { font-size: .82rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); margin-bottom: 6px; }
 .contact-value { font-size: 1.2rem; font-weight: 750; letter-spacing: -.01em; margin-bottom: 18px; word-break: break-word; }
 .contact-action { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-size: .92rem; font-weight: 700; color: var(--brand-600); }
@@ -506,14 +507,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .contact-card:hover .contact-action .icon { transform: translateX(4px); }
 
 .contact-info {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 20px;
+  display: grid; grid-template-columns: .8fr 1.25fr 1fr 1.1fr; gap: 1px; margin-top: 20px;
   background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden;
 }
 .contact-info-item { display: flex; gap: 14px; align-items: flex-start; padding: 22px 26px; background: var(--bg-alt); }
 .contact-info-icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; color: var(--brand); background: #fff; box-shadow: var(--shadow-sm); }
 .contact-info-icon .icon { width: 20px; height: 20px; }
 .contact-info-item strong { display: block; font-size: .95rem; margin-bottom: 2px; }
-.contact-info-item div span { display: block; font-size: .9rem; color: var(--text-2); line-height: 1.5; }
+.contact-info-item div span { display: block; font-size: .9rem; color: var(--text-2); line-height: 1.5; overflow-wrap: anywhere; }
+.contact-info-item a:hover { color: var(--brand-700); }
 
 /* ---------- CTA bandı ---------- */
 .cta-band { padding: 0 0 clamp(72px, 10vw, 120px); }
@@ -577,6 +579,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- Görünme animasyonu ---------- */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0ms); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
+/* İlk ekran: JS beklemeden, kısa CSS animasyonu */
+.js .hero .reveal { opacity: 1; transform: none; transition: none; animation: rise .6s var(--ease) both; }
+.js .hero-copy .reveal:nth-child(2) { animation-delay: 60ms; }
+.js .hero-copy .reveal:nth-child(3) { animation-delay: 120ms; }
+.js .hero-copy .reveal:nth-child(4) { animation-delay: 180ms; }
+.js .hero-copy .reveal:nth-child(5) { animation-delay: 240ms; }
+.js .hero-form-wrap.reveal { animation-delay: 120ms; }
+.js .trust-item.reveal { animation-delay: 280ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .js .why-card.reveal.is-visible:nth-child(2),
 .js .why-card.reveal.is-visible:nth-child(4) { transform: translateY(28px); }
 
@@ -594,6 +605,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .claims { grid-template-columns: repeat(2, 1fr); }
   .trust-bar { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
+  .contact-info { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 960px) {
