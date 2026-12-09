@@ -1,0 +1,13 @@
+{
+  "name": "enestalhaatmaca",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Enes Talha Atmaca Sigorta — kurumsal web sitesi",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  }
+}
